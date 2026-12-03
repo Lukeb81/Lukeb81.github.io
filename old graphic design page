@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luke Bianchi · Graphic Design</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { background: #0a0a0f; color: white; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+    #starfield { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+    section { scroll-margin-top: 80px; }
+
+    .nav-link { position: relative; transition: all 0.3s ease; color: #d1d5db; }
+    .nav-link:hover { color: white; }
+    .nav-link::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: linear-gradient(90deg, #3b82f6, #8b5cf6); transition: width 0.3s ease; }
+    .nav-link:hover::after { width: 100%; }
+
+    .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease; }
+    .reveal.active { opacity: 1; transform: translateY(0); }
+
+    .project-card { background: #11131f; transition: all 0.3s; border: 1px solid rgba(59,130,246,0.1); border-radius: 1rem; overflow: hidden; aspect-ratio: 1 / 1; position: relative; cursor: pointer; }
+    .project-card:hover { border-color: #3b82f6; transform: translateY(-6px); box-shadow: 0 20px 30px -10px rgba(0,100,255,0.2); }
+    .project-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+    .project-card:hover img { transform: scale(1.05); }
+    .project-card .overlay { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(0,0,0,0.9), transparent); padding: 1.5rem 1rem 1rem 1rem; opacity: 0; transition: opacity 0.3s ease; pointer-events: none; }
+    .project-card:hover .overlay { opacity: 1; }
+    .project-card .project-title { color: white; font-weight: 600; font-size: 1.25rem; margin-bottom: 0.25rem; }
+    .project-card .project-category { color: #9ca3af; font-size: 0.875rem; }
+    .project-card .photo-count { position: absolute; top: 1rem; right: 1rem; background: rgba(59,130,246,0.9); color: white; padding: 0.25rem 0.75rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 600; z-index: 2; }
+
+    .lightbox { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); backdrop-filter: blur(10px); z-index: 1000; display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; transition: all 0.3s ease; }
+    .lightbox.active { opacity: 1; visibility: visible; }
+    .lightbox-content { position: relative; max-width: 90vw; max-height: 90vh; display: flex; flex-direction: column; align-items: center; }
+    .lightbox-image-container { position: relative; }
+    .lightbox-image-container img { max-width: 100%; max-height: 80vh; object-fit: contain; border-radius: 8px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.8); transform: scale(0.9); transition: transform 0.3s ease; }
+    .lightbox.active .lightbox-image-container img { transform: scale(1); }
+    .lightbox-info { margin-top: 1rem; text-align: center; color: white; width: 100%; }
+    .lightbox-title { font-size: 1.5rem; font-weight: 600; margin-bottom: 0.25rem; }
+    .lightbox-category { color: #9ca3af; font-size: 1rem; margin-bottom: 0.5rem; }
+    .lightbox-counter { color: #9ca3af; font-size: 0.875rem; margin-top: 0.5rem; }
+    .lightbox-close { position: absolute; top: 2rem; right: 2rem; width: 50px; height: 50px; border-radius: 50%; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: white; font-size: 2rem; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease; z-index: 1001; padding-bottom: 4px; }
+    .lightbox-close:hover { background: rgba(255,255,255,0.2); transform: rotate(90deg); }
+    .lightbox-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 50px; height: 50px; border-radius: 50%; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: white; font-size: 2rem; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease; z-index: 1001; padding-bottom: 4px; }
+    .lightbox-nav:hover { background: rgba(255,255,255,0.2); }
+    .lightbox-prev { left: 2rem; }
+    .lightbox-next { right: 2rem; }
+
+    .social-icon { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; border: 1px solid #374151; color: #9ca3af; transition: all 0.3s ease; background: rgba(0,0,0,0.3); }
+    .social-icon:hover { border-color: #3b82f6; color: #3b82f6; transform: translateY(-3px); box-shadow: 0 10px 20px -5px rgba(59,130,246,0.3); }
+
+    input, textarea { background: #0a0c14; border: 1px solid #252a3a; transition: 0.2s; }
+    input:focus, textarea:focus { border-color: #3b82f6; box-shadow: 0 0 0 2px rgba(59,130,246,0.2); }
+  </style>
+</head>
+<body>
+
+  <canvas id="starfield"></canvas>
+
+  <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-5 bg-transparent backdrop-blur-sm">
+    <div class="max-w-6xl mx-auto px-6 flex flex-wrap justify-center gap-x-8 gap-y-2 text-sm md:text-base">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="graphic-design.html" class="nav-link">Graphic Design</a>
+      <a href="photography.html" class="nav-link">Photography</a>
+      <a href="real-estate.html" class="nav-link">Real Estate</a>
+      <a href="#contact" class="nav-link">Get In Touch</a>
+    </div>
+  </nav>
+
+  <div id="lightbox" class="lightbox">
+    <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+    <button class="lightbox-nav lightbox-prev" onclick="changeProjectImage(-1)">&#8249;</button>
+    <button class="lightbox-nav lightbox-next" onclick="changeProjectImage(1)">&#8250;</button>
+    <div class="lightbox-content">
+      <div class="lightbox-image-container"><img id="lightbox-img" src="" alt=""></div>
+      <div class="lightbox-info">
+        <div id="lightbox-title" class="lightbox-title"></div>
+        <div id="lightbox-category" class="lightbox-category"></div>
+        <div id="lightbox-counter" class="lightbox-counter"></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="pt-32 pb-20 px-6">
+    <div class="max-w-6xl mx-auto">
+      <h1 class="text-5xl md:text-6xl font-bold mb-4 reveal">Graphic Design</h1>
+      <p class="text-gray-400 mb-12 text-xl reveal">Brand identity · print · digital — minimal and bold.</p>
+      
+      <!-- Row 1 -->
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-8">
+
+        <!-- Project 0 - Frog Skateboard -->
+        <div class="project-card reveal" onclick="openProject(0)">
+          <img src="/images/Graphic%20Design/Frog%20Skateboard%20(1).png" alt="Frog Skateboard">
+          <div class="overlay"><div class="project-title">Frog Skateboard</div><div class="project-category">Skateboard Design · Branding</div></div>
+          <div class="photo-count">9 photos</div>
+        </div>
+
+        <!-- Project 1 - Portfolio Project -->
+        <div class="project-card reveal" onclick="openProject(1)">
+          <img src="images/Graphic Design/Portfolio Project (1).png" alt="Portfolio Project">
+          <div class="overlay"><div class="project-title">Portfolio Project</div><div class="project-category">Graphic Design</div></div>
+          <div class="photo-count">20 photos</div>
+        </div>
+
+        <!-- Project 2 - Artist Homage -->
+        <div class="project-card reveal" onclick="openProject(2)">
+          <img src="images/Graphic Design/Artist Homage (1).png" alt="Artist Homage">
+          <div class="overlay"><div class="project-title">Artist Homage</div><div class="project-category">Graphic Design</div></div>
+          <div class="photo-count">9 photos</div>
+        </div>
+
+      </div>
+
+      <!-- Row 2 -->
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-8">
+
+        <!-- Project 3 - Black and White Poster -->
+        <div class="project-card reveal" onclick="openProject(3)">
+          <img src="images/Graphic Design/Black and white poster (1).png" alt="Black and White Poster">
+          <div class="overlay"><div class="project-title">Black and White Poster</div><div class="project-category">Poster Design · Print</div></div>
+          <div class="photo-count">8 photos</div>
+        </div>
+
+        <!-- Project 4 - Create Your Own Brand -->
+        <div class="project-card reveal" onclick="openProject(4)">
+          <img src="images/Graphic Design/Create your own brand (1).png" alt="Create Your Own Brand">
+          <div class="overlay"><div class="project-title">Create Your Own Brand</div><div class="project-category">Branding · Identity</div></div>
+          <div class="photo-count">8 photos</div>
+        </div>
+
+        <!-- Project 5 - Clara's Closet Logo -->
+        <div class="project-card reveal" onclick="openProject(5)">
+          <img src="images/Graphic Design/Clara's Closet Logo (1).png" alt="Clara's Closet Logo">
+          <div class="overlay"><div class="project-title">Clara's Closet Logo</div><div class="project-category">Logo Design · Branding</div></div>
+          <div class="photo-count">3 photos</div>
+        </div>
+
+      </div>
+
+      <!-- Row 3 -->
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+        <!-- Project 6 - Digital Painting -->
+        <div class="project-card reveal" onclick="openProject(6)">
+          <img src="images/Graphic Design/Digital Painting (1).png" alt="Digital Painting">
+          <div class="overlay"><div class="project-title">Digital Painting</div><div class="project-category">Illustration · Digital Art</div></div>
+          <div class="photo-count">3 photos</div>
+        </div>
+
+        <!-- Project 7 - New Brookdale Logo and Panflit -->
+        <div class="project-card reveal" onclick="openProject(7)">
+          <img src="images/Graphic Design/New Brookdale Logo and Panflit (1).png" alt="New Brookdale Logo and Pamflit">
+          <div class="overlay"><div class="project-title">New Brookdale Logo & Pamflit</div><div class="project-category">Logo Design · Print</div></div>
+          <div class="photo-count">5 photos</div>
+        </div>
+
+        <!-- Project 8 - Playing Card -->
+        <div class="project-card reveal" onclick="openProject(8)">
+          <img src="images/Graphic Design/Playing Card (1).png" alt="Playing Card">
+          <div class="overlay"><div class="project-title">Playing Card</div><div class="project-category">Illustration · Print Design</div></div>
+          <div class="photo-count">7 photos</div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <section id="contact" class="py-32 px-6">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-16 items-start">
+      <div class="reveal">
+        <h2 class="text-4xl md:text-5xl font-bold mb-6">Let's connect</h2>
+        <p class="text-gray-400 mb-8 text-lg leading-relaxed">Interested in working together? Have a project in mind? Feel free to reach out — I'd love to hear from you.</p>
+        <div class="space-y-4 text-lg">
+          <p><span class="text-blue-400 font-medium">Email:</span> <span class="text-gray-300">Lukebianchi81@gmail.com</span></p>
+          <p><span class="text-blue-400 font-medium">Phone:</span> <span class="text-gray-300">+1 (732) 768‑8857</span></p>
+          <p><span class="text-blue-400 font-medium">Location:</span> <span class="text-gray-300">Ocean Township, NJ/Remote</span></p>
+        </div>
+        <div class="mt-8 flex gap-4">
+          <a href="https://instagram.com/lukebianchi81" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Instagram">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+          <a href="https://linkedin.com/in/luke-bianchi-8561b6388/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="LinkedIn">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="bg-gray-900/60 p-8 rounded-2xl backdrop-blur-sm border border-gray-800 reveal">
+        <form id="contactForm" action="https://formspree.io/f/mbdavgjb" method="POST" class="space-y-6">
+          <input type="hidden" name="_subject" value="New Portfolio Contact from LukeBianchi.design">
+          <input type="hidden" name="_replyto" value="email">
+          <input type="text" name="_gotcha" style="display:none">
+          <div><input type="text" id="name" name="name" placeholder="Your name" required class="w-full p-3 rounded-lg bg-black/60 border border-gray-700 focus:border-blue-500 outline-none text-white"></div>
+          <div><input type="email" id="email" name="email" placeholder="Email address" required class="w-full p-3 rounded-lg bg-black/60 border border-gray-700 focus:border-blue-500 outline-none text-white"></div>
+          <div><textarea id="message" name="message" placeholder="Tell me about your project..." rows="4" required class="w-full p-3 rounded-lg bg-black/60 border border-gray-700 focus:border-blue-500 outline-none text-white"></textarea></div>
+          <button type="submit" class="w-full py-3 bg-blue-600 hover:bg-blue-700 rounded-lg font-semibold transition shadow-lg shadow-blue-600/20">Send message</button>
+          <p id="formFeedback" class="text-sm text-center h-4 text-green-400"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="py-8 border-t border-gray-800 text-center text-gray-500 text-sm">
+    <p>© 2026 Luke Bianchi</p>
+  </footer>
+
+  <script>
+    (function() {
+      const canvas = document.getElementById('starfield');
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      camera.position.z = 60;
+
+      function createStarTexture() {
+        const c = document.createElement('canvas'); c.width = 64; c.height = 64;
+        const ctx = c.getContext('2d'); ctx.clearRect(0, 0, 64, 64);
+        const g = ctx.createRadialGradient(32,32,0,32,32,32);
+        g.addColorStop(0,'rgba(255,255,255,1)'); g.addColorStop(0.3,'rgba(255,255,255,0.9)');
+        g.addColorStop(0.5,'rgba(255,255,255,0.5)'); g.addColorStop(0.7,'rgba(255,255,255,0.2)');
+        g.addColorStop(0.9,'rgba(255,255,255,0.05)'); g.addColorStop(1,'rgba(255,255,255,0)');
+        ctx.fillStyle = g; ctx.fillRect(0,0,64,64);
+        ctx.beginPath(); ctx.arc(32,32,2,0,Math.PI*2); ctx.fillStyle='white'; ctx.fill();
+        return new THREE.CanvasTexture(c);
+      }
+      const starTexture = createStarTexture();
+
+      const layer1Geo = new THREE.BufferGeometry(); const pos1 = [];
+      for (let i=0;i<2000;i++){const r=100+Math.random()*100,t=Math.random()*Math.PI*2,p=Math.acos(Math.random()*2-1);pos1.push(r*Math.sin(p)*Math.cos(t),r*Math.sin(p)*Math.sin(t),r*Math.cos(p));}
+      layer1Geo.setAttribute('position',new THREE.Float32BufferAttribute(pos1,3));
+      const layer1=new THREE.Points(layer1Geo,new THREE.PointsMaterial({size:0.2,map:starTexture,color:0xffffff,transparent:true,blending:THREE.AdditiveBlending}));
+      scene.add(layer1);
+
+      const layer2Geo = new THREE.BufferGeometry(); const pos2 = [];
+      for (let i=0;i<1000;i++){const r=40+Math.random()*60,t=Math.random()*Math.PI*2,p=Math.acos(Math.random()*2-1);pos2.push(r*Math.sin(p)*Math.cos(t),r*Math.sin(p)*Math.sin(t),r*Math.cos(p));}
+      layer2Geo.setAttribute('position',new THREE.Float32BufferAttribute(pos2,3));
+      const layer2=new THREE.Points(layer2Geo,new THREE.PointsMaterial({size:0.3,map:starTexture,color:0xaaccff,transparent:true,blending:THREE.AdditiveBlending}));
+      scene.add(layer2);
+
+      function animate(){requestAnimationFrame(animate);layer1.rotation.y+=0.0001;layer2.rotation.y+=0.00005;renderer.render(scene,camera);}
+      animate();
+      window.addEventListener('resize',()=>{camera.aspect=window.innerWidth/window.innerHeight;camera.updateProjectionMatrix();renderer.setSize(window.innerWidth,window.innerHeight);});
+
+      document.querySelectorAll('.reveal').forEach(r=>new IntersectionObserver((e)=>{e.forEach(en=>{if(en.isIntersecting)en.target.classList.add('active');});},{threshold:0.1}).observe(r));
+
+      const form=document.getElementById('contactForm'),feedback=document.getElementById('formFeedback');
+      form.addEventListener('submit',async(e)=>{
+        e.preventDefault();
+        const name=document.getElementById('name').value.trim(),email=document.getElementById('email').value.trim(),message=document.getElementById('message').value.trim();
+        if(!name||!email||!message){feedback.textContent='⚠️ Please fill in all fields.';feedback.style.color='#fbbf24';return;}
+        if(!email.includes('@')||!email.includes('.')){feedback.textContent='📧 Please enter a valid email.';feedback.style.color='#f87171';return;}
+        feedback.textContent='⏱️ Sending...';feedback.style.color='#9ca3af';
+        try{
+          const res=await fetch('https://formspree.io/f/mbdavgjb',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,email,message,_subject:'New Portfolio Contact from LukeBianchi.design'})});
+          if(res.ok){feedback.textContent="✨ Thanks! I'll reply within 24h.";feedback.style.color='#4ade80';form.reset();}
+          else{feedback.textContent='❌ Something went wrong.';feedback.style.color='#f87171';}
+        }catch{feedback.textContent='❌ Network error.';feedback.style.color='#f87171';}
+      });
+
+      const nav=document.getElementById('navbar');
+      window.addEventListener('scroll',()=>{if(window.scrollY>50){nav.classList.add('bg-black/60','backdrop-blur-md','py-3');nav.classList.remove('py-5');}else{nav.classList.remove('bg-black/60','backdrop-blur-md','py-3');nav.classList.add('py-5');}});
+    })();
+
+    const projects = [
+      {
+        name: 'Frog Skateboard', category: 'Skateboard Design · Branding',
+        images: [
+          {src:'/images/Graphic%20Design/Frog%20Skateboard%20(1).png',alt:'Frog Skateboard 1'},
+          {src:'/images/Graphic%20Design/Frog%20Skateboard%20(2).png',alt:'Frog Skateboard 2'},
+          {src:'/images/Graphic%20Design/Frog%20Skateboard%20(3).png',alt:'Frog Skateboard 3'},
+          {src:'/images/Graphic%20Design/Frog%20Skateboard%20(4).png',alt:'Frog Skateboard 4'},
+          {src:'/images/Graphic%20Design/Frog%20Skateboard%20(5).png',alt:'Frog Skateboard 5'},
+          {src:'/images/Graphic%20Design/Frog%20Skateboard%20(6).png',alt:'Frog Skateboard 6'},
+          {src:'/images/Graphic%20Design/Frog%20Skateboard%20(7).png',alt:'Frog Skateboard 7'},
+          {src:'/images/Graphic%20Design/Frog%20Skateboard%20(8).png',alt:'Frog Skateboard 8'},
+          {src:'/images/Graphic%20Design/Frog%20Skateboard%20(9).png',alt:'Frog Skateboard 9'}
+        ]
+      },
+      {
+        name: 'Portfolio Project', category: 'Graphic Design',
+        images: Array.from({length:20},(_,i)=>({src:`images/Graphic Design/Portfolio Project (${i+1}).png`,alt:`Portfolio Project ${i+1}`}))
+      },
+      {
+        name: 'Artist Homage', category: 'Graphic Design',
+        images: Array.from({length:9},(_,i)=>({src:`images/Graphic Design/Artist Homage (${i+1}).png`,alt:`Artist Homage ${i+1}`}))
+      },
+      {
+        name: 'Black and White Poster', category: 'Poster Design · Print',
+        images: Array.from({length:8},(_,i)=>({src:`images/Graphic Design/Black and white poster (${i+1}).png`,alt:`Black and White Poster ${i+1}`}))
+      },
+      {
+        name: 'Create Your Own Brand', category: 'Branding · Identity',
+        images: Array.from({length:8},(_,i)=>({src:`images/Graphic Design/Create your own brand (${i+1}).png`,alt:`Create Your Own Brand ${i+1}`}))
+      },
+      {
+        name: "Clara's Closet Logo", category: 'Logo Design · Branding',
+        images: Array.from({length:3},(_,i)=>({src:`images/Graphic Design/Clara's Closet Logo (${i+1}).png`,alt:`Clara's Closet Logo ${i+1}`}))
+      },
+      {
+        name: 'Digital Painting', category: 'Illustration · Digital Art',
+        images: Array.from({length:3},(_,i)=>({src:`images/Graphic Design/Digital Painting (${i+1}).png`,alt:`Digital Painting ${i+1}`}))
+      },
+      {
+        name: 'New Brookdale Logo & Pamflit', category: 'Logo Design · Print',
+        images: Array.from({length:5},(_,i)=>({src:`images/Graphic Design/New Brookdale Logo and Panflit (${i+1}).png`,alt:`New Brookdale ${i+1}`}))
+      },
+      {
+        name: 'Playing Card', category: 'Illustration · Print Design',
+        images: Array.from({length:7},(_,i)=>({src:`images/Graphic Design/Playing Card (${i+1}).png`,alt:`Playing Card ${i+1}`}))
+      }
+    ];
+
+    let currentProject = null, currentImageIndex = 0;
+
+    function openProject(i) { currentProject=projects[i]; currentImageIndex=0; updateLightbox(); document.getElementById('lightbox').classList.add('active'); document.body.style.overflow='hidden'; }
+    function closeLightbox() { document.getElementById('lightbox').classList.remove('active'); document.body.style.overflow=''; currentProject=null; }
+    function changeProjectImage(d) { if(!currentProject)return; currentImageIndex+=d; if(currentImageIndex<0)currentImageIndex=currentProject.images.length-1; else if(currentImageIndex>=currentProject.images.length)currentImageIndex=0; updateLightbox(); }
+    function updateLightbox() {
+      if(!currentProject)return;
+      const img=document.getElementById('lightbox-img'), image=currentProject.images[currentImageIndex];
+      img.src=image.src;
+      document.getElementById('lightbox-title').textContent=currentProject.name;
+      document.getElementById('lightbox-category').textContent=currentProject.category;
+      document.getElementById('lightbox-counter').textContent=`📸 ${currentImageIndex+1} of ${currentProject.images.length}`;
+    }
+    document.getElementById('lightbox').addEventListener('click',function(e){if(e.target===this)closeLightbox();});
+    document.addEventListener('keydown',function(e){if(!document.getElementById('lightbox').classList.contains('active')||!currentProject)return;if(e.key==='Escape')closeLightbox();if(e.key==='ArrowLeft')changeProjectImage(-1);if(e.key==='ArrowRight')changeProjectImage(1);});
+  </script>
+</body>
+</html>
