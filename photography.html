@@ -1,425 +1,209 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Luke Bianchi · Photography</title>
-
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { background: #0a0a0f; color: white; font-family: 'Inter', sans-serif; overflow-x: hidden; }
-    #starfield { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
-    section { scroll-margin-top: 80px; }
-
-    .nav-link { position: relative; transition: all 0.3s ease; color: #d1d5db; }
-    .nav-link:hover { color: white; }
-    .nav-link::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: linear-gradient(90deg, #3b82f6, #8b5cf6); transition: width 0.3s ease; }
-    .nav-link:hover::after { width: 100%; }
-
-    .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease; }
-    .reveal.active { opacity: 1; transform: translateY(0); }
-
-    .image-card { background: #11131f; transition: all 0.3s; border: 1px solid rgba(59,130,246,0.1); border-radius: 1rem; overflow: hidden; aspect-ratio: 1 / 1; position: relative; cursor: pointer; }
-    .image-card:hover { border-color: #3b82f6; transform: translateY(-6px); box-shadow: 0 20px 30px -10px rgba(0,100,255,0.2); }
-    .image-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
-    .image-card:hover img { transform: scale(1.05); }
-    .image-card .overlay { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(0,0,0,0.8), transparent); padding: 1.5rem 1rem 1rem 1rem; opacity: 0; transition: opacity 0.3s ease; pointer-events: none; }
-    .image-card:hover .overlay { opacity: 1; }
-    .image-card .photo-title { color: white; font-weight: 600; font-size: 1.25rem; margin-bottom: 0.25rem; }
-    .image-card .photo-category { color: #9ca3af; font-size: 0.875rem; }
-
-    .lightbox { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); backdrop-filter: blur(10px); z-index: 1000; display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; transition: all 0.3s ease; }
-    .lightbox.active { opacity: 1; visibility: visible; }
-    .lightbox-content { position: relative; max-width: 90vw; max-height: 90vh; display: flex; flex-direction: column; align-items: center; }
-    .lightbox img { max-width: 100%; max-height: 85vh; object-fit: contain; border-radius: 8px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.8); transform: scale(0.9); transition: transform 0.3s ease; }
-    .lightbox.active img { transform: scale(1); }
-    .lightbox-info { margin-top: 1rem; text-align: center; color: white; }
-    .lightbox-title { font-size: 1.5rem; font-weight: 600; margin-bottom: 0.25rem; }
-    .lightbox-category { color: #9ca3af; font-size: 1rem; }
-    .lightbox-counter { color: #6b7280; font-size: 0.875rem; margin-top: 0.25rem; }
-    .lightbox-close { position: absolute; top: 2rem; right: 2rem; width: 50px; height: 50px; border-radius: 50%; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: white; font-size: 2rem; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease; z-index: 1001; padding-bottom: 4px; }
-    .lightbox-close:hover { background: rgba(255,255,255,0.2); transform: rotate(90deg); }
-    .lightbox-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 50px; height: 50px; border-radius: 50%; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: white; font-size: 2rem; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease; z-index: 1001; padding-bottom: 4px; }
-    .lightbox-nav:hover { background: rgba(255,255,255,0.2); }
-    .lightbox-prev { left: 2rem; }
-    .lightbox-next { right: 2rem; }
-
-    .social-icon { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; border: 1px solid #374151; color: #9ca3af; transition: all 0.3s ease; background: rgba(0,0,0,0.3); }
-    .social-icon:hover { border-color: #3b82f6; color: #3b82f6; transform: translateY(-3px); box-shadow: 0 10px 20px -5px rgba(59,130,246,0.3); }
-
-    input, textarea { background: #0a0c14; border: 1px solid #252a3a; transition: 0.2s; }
-    input:focus, textarea:focus { border-color: #3b82f6; box-shadow: 0 0 0 2px rgba(59,130,246,0.2); }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Photography | Luke Bianchi LLC</title>
+<meta name="description" content="Photography portfolio by Luke Bianchi LLC: portraits, landscapes, coastal scenes and city views.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400&family=Figtree:wght@400;500&family=Montserrat:wght@600&family=Source+Serif+4:opsz,wght@8..60,500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1f8f1;--mint:#dff0e2;--deep:#17352b;--mute:#4f6a5f;--g:#3a9a68;--g2:#2c7b52;--navy:#1f4a7a;--leaf:#2d7a5a;--leaf-l:#d9ece1;--line:rgba(23,53,43,.14);
+--serif:"Fraunces","Georgia",serif;--head:"Source Serif 4","Georgia",serif;--sans:"Figtree",system-ui,sans-serif;color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--deep);font:400 1rem/1.7 var(--sans);overflow-x:hidden}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--navy);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+/* header */
+header{position:sticky;top:0;z-index:30;transition:background .3s,box-shadow .3s}
+header.s{background:rgba(241,248,241,.92);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:78px}
+.logo{font:400 1.6rem var(--serif);letter-spacing:-.01em}
+.logo small{font:500 .7rem var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--navy);margin-left:12px}
+nav{display:flex;align-items:center;gap:clamp(16px,2.6vw,36px);font-size:.92rem}
+nav a:not(.bk){position:relative;color:var(--mute)}
+nav a:not(.bk)::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:var(--leaf);transform:scaleX(0);transform-origin:left;transition:transform .35s}
+nav a:not(.bk):hover,nav a.cur{color:var(--deep)}
+nav a:not(.bk):hover::after,nav a.cur::after{transform:scaleX(1)}
+.bk,.btn{display:inline-block;background:var(--g);color:#fff;padding:13px 26px;border-radius:999px;font-weight:500;position:relative;overflow:hidden;transition:background .25s,transform .25s}
+.bk:hover,.btn:hover{background:var(--g2);transform:translateY(-2px)}
+.btn::after,.bk::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);transition:left .7s}
+.btn:hover::after,.bk:hover::after{left:130%}
+.btn.o{background:transparent;color:var(--navy);border:1px solid var(--navy)}
+.btn.o:hover{background:var(--navy);color:#fff}
+/* cover */
+.cover{position:relative;padding:clamp(40px,7vw,96px) 0 clamp(24px,4vw,48px);overflow:hidden}
+.cover .wrap{position:relative;z-index:1}
+h1{font:500 clamp(2.6rem,5.2vw,4.7rem)/1.08 var(--head);letter-spacing:-.02em;margin:0 0 18px}
+.lead{font-size:1.1rem;color:var(--mute);max-width:46ch;margin:0}
+/* gallery */
+section{padding:clamp(60px,8vw,110px) 0}
+.sv{background:transparent;padding-top:clamp(24px,4vw,48px)}
+.head{max-width:640px;margin:0 0 clamp(34px,5vw,60px)}
+h2{font:500 clamp(2.1rem,4vw,3.4rem)/1.12 var(--head);letter-spacing:-.02em;color:var(--navy);margin:0 0 14px}
+.head p{margin:0;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,26px)}
+.proj{background:var(--leaf-l);border:0;padding:0;text-align:left;font:inherit;color:inherit;border-radius:20px;overflow:hidden;cursor:pointer;display:block;width:100%;transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
+.proj:hover{transform:translateY(-8px);box-shadow:0 28px 50px -28px rgba(23,53,43,.45)}
+.proj .im{position:relative;aspect-ratio:1/1;overflow:hidden;background:var(--leaf-l)}
+.proj .im img{transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.proj:hover .im img{transform:scale(1.06)}
+.ov{position:absolute;left:0;right:0;bottom:0;padding:44px 18px 16px;background:linear-gradient(to top,rgba(10,24,18,.78),transparent);color:#fff;opacity:0;transition:opacity .35s;pointer-events:none}
+.ov b{display:block;font:500 1.15rem/1.2 var(--head)}
+.ov span{font-size:.82rem;color:#d3e6da}
+.proj:hover .ov,.proj:focus-visible .ov{opacity:1}
+@media(hover:none){.ov{opacity:1}}
+.rv{opacity:0;transform:translateY(28px);transition:opacity 1s,transform 1s cubic-bezier(.16,1,.3,1)}
+.rv.in{opacity:1;transform:none}
+/* lightbox */
+.lb{position:fixed;inset:0;background:rgba(10,24,18,.94);backdrop-filter:blur(8px);z-index:100;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.lb.on{opacity:1;visibility:visible}
+.lb figure{margin:0;display:flex;flex-direction:column;align-items:center;max-width:90vw}
+.lb figure img{width:auto;height:auto;max-width:100%;max-height:78vh;object-fit:contain;border-radius:10px;box-shadow:0 25px 60px -12px rgba(0,0,0,.7)}
+.lb figcaption{margin-top:16px;text-align:center;color:#fff}
+.lb figcaption b{display:block;font:500 1.4rem var(--head)}
+.lb figcaption span{display:block;color:#b9d3c4;font-size:.95rem}
+.lb figcaption small{display:block;color:#b9d3c4;margin-top:6px}
+.lb button{position:absolute;width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);color:#fff;font-size:1.8rem;line-height:1;cursor:pointer;display:grid;place-items:center;transition:background .25s}
+.lb button:hover{background:rgba(255,255,255,.26)}
+.lb .x{top:22px;right:22px}.lb .pv{left:22px;top:50%;margin-top:-25px}.lb .nx{right:22px;top:50%;margin-top:-25px}
+/* contact */
+.ct{background:linear-gradient(180deg,var(--bg),var(--mint))}
+.ct .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,6vw,90px)}
+.info p{margin:0 0 4px;color:var(--mute);font-size:.9rem}
+.info a.big{display:block;font:600 clamp(1.3rem,2.4vw,1.9rem) "Montserrat",system-ui,sans-serif;letter-spacing:-.01em;color:var(--navy);margin:2px 0 22px;word-break:break-all}
+.soc{display:flex;gap:12px;margin:4px 0 26px}
+.soc a{width:46px;height:46px;border-radius:50%;background:#fff;color:var(--navy);display:grid;place-items:center;border:1px solid rgba(63,111,168,.35);transition:background .3s,color .3s,transform .3s}
+.soc a:hover{background:var(--g);border-color:var(--g);color:#fff;transform:translateY(-3px)}
+.soc svg{width:21px;height:21px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.f{grid-column:1/-1}
+label{display:block;font-size:.82rem;color:var(--mute);margin-bottom:6px}
+input,textarea,select{width:100%;font:inherit;color:var(--deep);padding:14px 16px;border:1px solid rgba(23,53,43,.22);background:#fff;border-radius:12px;transition:border .2s,box-shadow .2s}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 4px rgba(63,111,168,.15)}
+textarea{min-height:130px;resize:vertical}
+button.send{font:500 .95rem var(--sans);border:0;cursor:pointer;justify-self:start}
+footer{padding:26px 0;border-top:1px solid var(--line);font-size:.85rem;color:var(--mute)}
+footer .wrap{display:flex;justify-content:center;text-align:center}
+@media(max-width:900px){.ct .wrap{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}nav a:not(.bk){display:none}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}form{grid-template-columns:1fr}.logo small{display:none}.lb .pv{left:8px}.lb .nx{right:8px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+</style>
 </head>
 <body>
+<header id="hd"><div class="wrap">
+<a class="logo" href="index.html">Luke Bianchi LLC<small>Photography</small></a>
+<nav aria-label="Main"><a href="index.html">Home</a><a href="real-estate.html">Real Estate</a><a class="cur" href="photography.html">Photography</a><a href="graphic-design.html">Graphic Design</a><a class="bk" href="#contact">Book a shoot</a></nav>
+</div></header>
 
-  <canvas id="starfield"></canvas>
+<main>
+<div class="cover">
 
-  <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-5 bg-transparent backdrop-blur-sm">
-    <div class="max-w-6xl mx-auto px-6 flex flex-wrap justify-center gap-x-8 gap-y-2 text-sm md:text-base">
-      <a href="index.html" class="nav-link">Home</a>
-      <a href="graphic-design.html" class="nav-link">Graphic Design</a>
-      <a href="photography.html" class="nav-link">Photography</a>
-      <a href="real-estate.html" class="nav-link">Real Estate</a>
-      <a href="#contact" class="nav-link">Get In Touch</a>
-    </div>
-  </nav>
+<div class="wrap">
+<h1>Photography</h1>
+<p class="lead">Portraits, landscapes, coastal scenes and city views.</p>
+</div>
+</div>
 
-  <div id="lightbox" class="lightbox">
-    <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
-    <button class="lightbox-nav lightbox-prev" onclick="changeImage(-1)">&#8249;</button>
-    <button class="lightbox-nav lightbox-next" onclick="changeImage(1)">&#8250;</button>
-    <div class="lightbox-content">
-      <img id="lightbox-img" src="" alt="">
-      <div class="lightbox-info">
-        <div id="lightbox-title" class="lightbox-title"></div>
-        <div id="lightbox-category" class="lightbox-category"></div>
-        <div id="lightbox-counter" class="lightbox-counter"></div>
-      </div>
-    </div>
-  </div>
+<section class="sv" id="work"><div class="wrap">
+<div class="grid" id="grid"></div>
+</div></section>
 
-  <section class="pt-32 pb-20 px-6">
-    <div class="max-w-6xl mx-auto">
-      <h1 class="text-5xl md:text-6xl font-bold mb-4 reveal">Photography</h1>
-      <p class="text-gray-400 mb-12 text-xl reveal">Portrait · urban · documentary</p>
+<section class="ct" id="contact"><div class="wrap">
+<div class="info rv"><h2>Book a shoot</h2><p style="margin-bottom:26px">Tell me about the property or business and I’ll reply with availability and a quote.</p>
+<p>Email</p><a class="big" href="mailto:lukebianchi81@gmail.com">lukebianchi81@gmail.com</a>
+<p>Phone</p><a class="big" href="tel:+17327688857">732-768-8857</a>
+<div class="soc"><a href="https://instagram.com/lukebianchi81" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg></a><a href="https://www.linkedin.com/in/luke-bianchi-8561b6388" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="9" width="3.2" height="11"/><circle cx="5.6" cy="5.2" r="1.9"/><path d="M10 9h3v1.6c.6-1 1.8-1.9 3.6-1.9 3 0 3.6 2 3.6 4.5V20h-3.2v-5.8c0-1.4-.1-2.7-1.8-2.7s-2 1.2-2 2.6V20H10z"/></svg></a><a href="https://www.facebook.com/luke.bianchi.180/" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.5V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21z"/></svg></a></div>
+<p>Serving Southwest Florida</p></div>
+<form class="rv" action="https://formspree.io/f/mbdavgjb" method="POST">
+<input type="hidden" name="_subject" value="New photography inquiry from Luke Bianchi LLC">
+<input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+<div><label for="n">Name</label><input id="n" name="name" required autocomplete="name"></div>
+<div><label for="e">Email</label><input id="e" type="email" name="email" required autocomplete="email"></div>
+<div><label for="p">Phone</label><input id="p" type="tel" name="phone" autocomplete="tel"></div>
+<div><label for="t">Type of shoot</label><select id="t" name="shoot"><option>Residential real estate</option><option>Commercial or business</option><option>People and pets</option><option>Something else</option></select></div>
+<div class="f"><label for="m">Tell me about the property or business</label><textarea id="m" name="message" required></textarea></div>
+<button class="btn send" type="submit">Send request</button>
+</form></div></section>
+</main>
+<footer><div class="wrap"><span>&copy; <span id="yr"></span> Luke Bianchi LLC Photography</span></div></footer>
 
-      <!-- ROW 1 -->
-      <div class="grid md:grid-cols-3 gap-8 mb-8">
-        <div class="image-card reveal" onclick="openLightbox(0)">
-          <img src="/images/Burst%201.JPG" alt="Burst">
-          <div class="overlay"><div class="photo-title">Burst</div><div class="photo-category">Urban · Documentary</div></div>
-        </div>
-        <div class="image-card reveal" onclick="openLightbox(1)">
-          <img src="/images/Shallow-space.JPG" alt="Shallow Space">
-          <div class="overlay"><div class="photo-title">Shallow Space</div><div class="photo-category">Urban · Architecture</div></div>
-        </div>
-        <div class="image-card reveal" onclick="openLightbox(2)">
-          <img src="/images/IMG-1426.jpg" alt="IMG 1426">
-          <div class="overlay"><div class="photo-title">IMG 1426</div><div class="photo-category">Portrait · Documentary</div></div>
-        </div>
-      </div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+<button class="x" id="lx" aria-label="Close">&times;</button>
+<button class="pv" id="lp" aria-label="Previous photo">&#8249;</button>
+<button class="nx" id="ln" aria-label="Next photo">&#8250;</button>
+<figure><img id="li" src="" alt=""><figcaption><b id="lt"></b><span id="ls"></span><small id="lc"></small></figcaption></figure>
+</div>
 
-      <!-- ROW 2 -->
-      <div class="grid md:grid-cols-3 gap-8 mb-8">
-        <div class="image-card reveal" onclick="openLightbox(3)">
-          <img src="/images/IMG_1358%20copy.jpg" alt="IMG 1358">
-          <div class="overlay"><div class="photo-title">IMG 1358</div><div class="photo-category">Portrait · Documentary</div></div>
-        </div>
-        <div class="image-card reveal" onclick="openLightbox(4)">
-          <img src="/images/IMG_1398.jpg" alt="IMG 1398">
-          <div class="overlay"><div class="photo-title">IMG 1398</div><div class="photo-category">Portrait · Documentary</div></div>
-        </div>
-        <div class="image-card reveal" onclick="openLightbox(5)">
-          <img src="/images/photography/Angle.png" alt="Angle">
-          <div class="overlay"><div class="photo-title">Angle</div><div class="photo-category">Urban · Architecture</div></div>
-        </div>
-      </div>
+<script>
+(function(){
+var photos=[
+{src:'images/Burst%201.JPG',t:'Burst',c:'Urban · Documentary'},
+{src:'images/Shallow-space.JPG',t:'Shallow Space',c:'Urban · Architecture'},
+{src:'images/IMG-1426.jpg',t:'IMG 1426',c:'Portrait · Documentary'},
+{src:'images/IMG_1358%20copy.jpg',t:'IMG 1358',c:'Portrait · Documentary'},
+{src:'images/IMG_1398.jpg',t:'IMG 1398',c:'Portrait · Documentary'},
+{src:'images/photography/Angle.png',t:'Angle',c:'Urban · Architecture'},
+{src:'images/photography/Barg.png',t:'Barg',c:'Documentary'},
+{src:'images/photography/Beach (1).png',t:'Beach I',c:'Landscape · Coastal'},
+{src:'images/photography/Beach (2).png',t:'Beach II',c:'Landscape · Coastal'},
+{src:'images/photography/Boat (1).png',t:'Boat I',c:'Documentary · Coastal'},
+{src:'images/photography/Boat (2).png',t:'Boat II',c:'Documentary · Coastal'},
+{src:'images/photography/Boat.png',t:'Boat',c:'Documentary · Coastal'},
+{src:'images/photography/Bulb.png',t:'Bulb',c:'Abstract · Still Life'},
+{src:'images/photography/Cloud (1).png',t:'Cloud I',c:'Landscape · Sky'},
+{src:'images/photography/Cloud (2).png',t:'Cloud II',c:'Landscape · Sky'},
+{src:'images/photography/Concrete.png',t:'Concrete',c:'Urban · Industrial'},
+{src:'images/photography/Fish.png',t:'Fish',c:'Nature · Wildlife'},
+{src:'images/photography/Gap.png',t:'Gap',c:'Urban · Abstract'},
+{src:'images/photography/Mountain.png',t:'Mountain',c:'Landscape · Nature'},
+{src:'images/photography/NYC Skyline (1).png',t:'NYC Skyline I',c:'Urban · Cityscape'},
+{src:'images/photography/NYC Skyline (2).png',t:'NYC Skyline II',c:'Urban · Cityscape'},
+{src:'images/photography/NYC Skyline (3).png',t:'NYC Skyline III',c:'Urban · Cityscape'},
+{src:'images/photography/NYC Skyline (4).png',t:'NYC Skyline IV',c:'Urban · Cityscape'},
+{src:'images/photography/Paper Lantern.png',t:'Paper Lantern',c:'Documentary · Culture'},
+{src:'images/photography/Rock.png',t:'Rock',c:'Nature · Landscape'},
+{src:'images/photography/Salmon.png',t:'Salmon',c:'Nature · Wildlife'},
+{src:'images/photography/Sea.png',t:'Sea',c:'Landscape · Coastal'},
+{src:'images/photography/Shore.png',t:'Shore',c:'Landscape · Coastal'},
+{src:'images/photography/Sunrise (1).png',t:'Sunrise I',c:'Landscape · Golden Hour'},
+{src:'images/photography/Sunrise (2).png',t:'Sunrise II',c:'Landscape · Golden Hour'},
+{src:'images/photography/Sunset.png',t:'Sunset',c:'Landscape · Golden Hour'},
+{src:'images/photography/sunset (1).png',t:'Sunset I',c:'Landscape · Golden Hour'},
+{src:'images/photography/sunset (2).png',t:'Sunset II',c:'Landscape · Golden Hour'}
+];
+function url(p){return p.src.indexOf('%')>-1?p.src:encodeURI(p.src)}
+var grid=document.getElementById('grid');
+photos.forEach(function(p,i){
+var b=document.createElement('button');b.className='proj rv';b.type='button';
+b.setAttribute('aria-label','Open photo: '+p.t);
+b.innerHTML='<div class="im"><img loading="lazy" src="'+url(p)+'" alt="'+p.t+'"><div class="ov"><b>'+p.t+'</b><span>'+p.c+'</span></div></div>';
+b.addEventListener('click',function(){openP(i)});
+grid.appendChild(b);
+});
+var lb=document.getElementById('lb'),li=document.getElementById('li'),cur=null,last=null;
+function show(){var p=photos[cur];li.src=url(p);li.alt=p.t;
+document.getElementById('lt').textContent=p.t;document.getElementById('ls').textContent=p.c;
+document.getElementById('lc').textContent=(cur+1)+' of '+photos.length}
+function openP(i){cur=i;last=document.activeElement;show();lb.classList.add('on');document.body.style.overflow='hidden';document.getElementById('lx').focus()}
+function closeL(){lb.classList.remove('on');document.body.style.overflow='';cur=null;if(last)last.focus()}
+function step(d){if(cur===null)return;cur=(cur+d+photos.length)%photos.length;show()}
+document.getElementById('lx').onclick=closeL;
+document.getElementById('lp').onclick=function(){step(-1)};
+document.getElementById('ln').onclick=function(){step(1)};
+lb.addEventListener('click',function(e){if(e.target===lb)closeL()});
+document.addEventListener('keydown',function(e){if(cur===null)return;if(e.key==='Escape')closeL();if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
 
-      <!-- ROW 3 -->
-      <div class="grid md:grid-cols-3 gap-8 mb-8">
-        <div class="image-card reveal" onclick="openLightbox(6)">
-          <img src="/images/photography/Barg.png" alt="Barg">
-          <div class="overlay"><div class="photo-title">Barg</div><div class="photo-category">Documentary</div></div>
-        </div>
-        <div class="image-card reveal" onclick="openLightbox(7)">
-          <img src="/images/photography/Beach (1).png" alt="Beach 1">
-          <div class="overlay"><div class="photo-title">Beach I</div><div class="photo-category">Landscape · Coastal</div></div>
-        </div>
-        <div class="image-card reveal" onclick="openLightbox(8)">
-          <img src="/images/photography/Beach (2).png" alt="Beach 2">
-          <div class="overlay"><div class="photo-title">Beach II</div><div class="photo-category">Landscape · Coastal</div></div>
-        </div>
-      </div>
-
-      <!-- ROW 4 -->
-      <div class="grid md:grid-cols-3 gap-8 mb-8">
-        <div class="image-card reveal" onclick="openLightbox(9)">
-          <img src="/images/photography/Boat (1).png" alt="Boat 1">
-          <div class="overlay"><div class="photo-title">Boat I</div><div class="photo-category">Documentary · Coastal</div></div>
-        </div>
-        <div class="image-card reveal" onclick="openLightbox(10)">
-          <img src="/images/photography/Boat (2).png" alt="Boat 2">
-          <div class="overlay"><div class="photo-title">Boat II</div><div class="photo-category">Documentary · Coastal</div></div>
-        </div>
-        <div class="image-card reveal" onclick="openLightbox(11)">
-          <img src="/images/photography/Boat.png" alt="Boat">
-          <div class="overlay"><div class="photo-title">Boat</div><div class="photo-category">Documentary · Coastal</div></div>
-        </div>
-      </div>
-
-      <!-- ROW 5 -->
-      <div class="grid md:grid-cols-3 gap-8 mb-8">
-        <div class="image-card reveal" onclick="openLightbox(12)">
-          <img src="/images/photography/Bulb.png" alt="Bulb">
-          <div class="overlay"><div class="photo-title">Bulb</div><div class="photo-category">Abstract · Still Life</div></div>
-        </div>
-        <div class="image-card reveal" onclick="openLightbox(13)">
-          <img src="/images/photography/Cloud (1).png" alt="Cloud 1">
-          <div class="overlay"><div class="photo-title">Cloud I</div><div class="photo-category">Landscape · Sky</div></div>
-        </div>
-        <div class="image-card reveal" onclick="openLightbox(14)">
-          <img src="/images/photography/Cloud (2).png" alt="Cloud 2">
-          <div class="overlay"><div class="photo-title">Cloud II</div><div class="photo-category">Landscape · Sky</div></div>
-        </div>
-      </div>
-
-      <!-- ROW 6 -->
-      <div class="grid md:grid-cols-3 gap-8 mb-8">
-        <div class="image-card reveal" onclick="openLightbox(15)">
-          <img src="/images/photography/Concrete.png" alt="Concrete">
-          <div class="overlay"><div class="photo-title">Concrete</div><div class="photo-category">Urban · Industrial</div></div>
-        </div>
-        <div class="image-card reveal" onclick="openLightbox(16)">
-          <img src="/images/photography/Fish.png" alt="Fish">
-          <div class="overlay"><div class="photo-title">Fish</div><div class="photo-category">Nature · Wildlife</div></div>
-        </div>
-        <div class="image-card reveal" onclick="openLightbox(17)">
-          <img src="/images/photography/Gap.png" alt="Gap">
-          <div class="overlay"><div class="photo-title">Gap</div><div class="photo-category">Urban · Abstract</div></div>
-        </div>
-      </div>
-
-      <!-- ROW 7 -->
-      <div class="grid md:grid-cols-3 gap-8 mb-8">
-        <div class="image-card reveal" onclick="openLightbox(18)">
-          <img src="/images/photography/Mountain.png" alt="Mountain">
-          <div class="overlay"><div class="photo-title">Mountain</div><div class="photo-category">Landscape · Nature</div></div>
-        </div>
-        <div class="image-card reveal" onclick="openLightbox(19)">
-          <img src="/images/photography/NYC Skyline (1).png" alt="NYC Skyline 1">
-          <div class="overlay"><div class="photo-title">NYC Skyline I</div><div class="photo-category">Urban · Cityscape</div></div>
-        </div>
-        <div class="image-card reveal" onclick="openLightbox(20)">
-          <img src="/images/photography/NYC Skyline (2).png" alt="NYC Skyline 2">
-          <div class="overlay"><div class="photo-title">NYC Skyline II</div><div class="photo-category">Urban · Cityscape</div></div>
-        </div>
-      </div>
-
-      <!-- ROW 8 -->
-      <div class="grid md:grid-cols-3 gap-8 mb-8">
-        <div class="image-card reveal" onclick="openLightbox(21)">
-          <img src="/images/photography/NYC Skyline (3).png" alt="NYC Skyline 3">
-          <div class="overlay"><div class="photo-title">NYC Skyline III</div><div class="photo-category">Urban · Cityscape</div></div>
-        </div>
-        <div class="image-card reveal" onclick="openLightbox(22)">
-          <img src="/images/photography/NYC Skyline (4).png" alt="NYC Skyline 4">
-          <div class="overlay"><div class="photo-title">NYC Skyline IV</div><div class="photo-category">Urban · Cityscape</div></div>
-        </div>
-        <div class="image-card reveal" onclick="openLightbox(23)">
-          <img src="/images/photography/Paper Lantern.png" alt="Paper Lantern">
-          <div class="overlay"><div class="photo-title">Paper Lantern</div><div class="photo-category">Documentary · Culture</div></div>
-        </div>
-      </div>
-
-      <!-- ROW 9 -->
-      <div class="grid md:grid-cols-3 gap-8 mb-8">
-        <div class="image-card reveal" onclick="openLightbox(24)">
-          <img src="/images/photography/Rock.png" alt="Rock">
-          <div class="overlay"><div class="photo-title">Rock</div><div class="photo-category">Nature · Landscape</div></div>
-        </div>
-        <div class="image-card reveal" onclick="openLightbox(25)">
-          <img src="/images/photography/Salmon.png" alt="Salmon">
-          <div class="overlay"><div class="photo-title">Salmon</div><div class="photo-category">Nature · Wildlife</div></div>
-        </div>
-        <div class="image-card reveal" onclick="openLightbox(26)">
-          <img src="/images/photography/Sea.png" alt="Sea">
-          <div class="overlay"><div class="photo-title">Sea</div><div class="photo-category">Landscape · Coastal</div></div>
-        </div>
-      </div>
-
-      <!-- ROW 10 -->
-      <div class="grid md:grid-cols-3 gap-8 mb-8">
-        <div class="image-card reveal" onclick="openLightbox(27)">
-          <img src="/images/photography/Shore.png" alt="Shore">
-          <div class="overlay"><div class="photo-title">Shore</div><div class="photo-category">Landscape · Coastal</div></div>
-        </div>
-        <div class="image-card reveal" onclick="openLightbox(28)">
-          <img src="/images/photography/Sunrise (1).png" alt="Sunrise 1">
-          <div class="overlay"><div class="photo-title">Sunrise I</div><div class="photo-category">Landscape · Golden Hour</div></div>
-        </div>
-        <div class="image-card reveal" onclick="openLightbox(29)">
-          <img src="/images/photography/Sunrise (2).png" alt="Sunrise 2">
-          <div class="overlay"><div class="photo-title">Sunrise II</div><div class="photo-category">Landscape · Golden Hour</div></div>
-        </div>
-      </div>
-
-      <!-- ROW 11 -->
-      <div class="grid md:grid-cols-3 gap-8">
-        <div class="image-card reveal" onclick="openLightbox(30)">
-          <img src="/images/photography/Sunset.png" alt="Sunset">
-          <div class="overlay"><div class="photo-title">Sunset</div><div class="photo-category">Landscape · Golden Hour</div></div>
-        </div>
-        <div class="image-card reveal" onclick="openLightbox(31)">
-          <img src="/images/photography/sunset (1).png" alt="Sunset 1">
-          <div class="overlay"><div class="photo-title">Sunset I</div><div class="photo-category">Landscape · Golden Hour</div></div>
-        </div>
-        <div class="image-card reveal" onclick="openLightbox(32)">
-          <img src="/images/photography/sunset (2).png" alt="Sunset 2">
-          <div class="overlay"><div class="photo-title">Sunset II</div><div class="photo-category">Landscape · Golden Hour</div></div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <section id="contact" class="py-32 px-6">
-    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-16 items-start">
-      <div class="reveal">
-        <h2 class="text-4xl md:text-5xl font-bold mb-6">Let's connect</h2>
-        <p class="text-gray-400 mb-8 text-lg leading-relaxed">Interested in working together? Have a project in mind? Feel free to reach out — I'd love to hear from you.</p>
-        <div class="space-y-4 text-lg">
-          <p><span class="text-blue-400 font-medium">Email:</span> <span class="text-gray-300">Lukebianchi81@gmail.com</span></p>
-          <p><span class="text-blue-400 font-medium">Phone:</span> <span class="text-gray-300">+1 (732) 768‑8857</span></p>
-          <p><span class="text-blue-400 font-medium">Location:</span> <span class="text-gray-300">Ocean Township, NJ/Remote</span></p>
-        </div>
-        <div class="mt-8 flex gap-4">
-          <a href="https://instagram.com/lukebianchi81" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Instagram">
-            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-            </svg>
-          </a>
-          <a href="https://linkedin.com/in/luke-bianchi-8561b6388/" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="LinkedIn">
-            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-            </svg>
-          </a>
-        </div>
-      </div>
-
-      <div class="bg-gray-900/60 p-8 rounded-2xl backdrop-blur-sm border border-gray-800 reveal">
-        <form id="contactForm" action="https://formspree.io/f/mbdavgjb" method="POST" class="space-y-6">
-          <input type="hidden" name="_subject" value="New Portfolio Contact from LukeBianchi.design">
-          <input type="hidden" name="_replyto" value="email">
-          <input type="text" name="_gotcha" style="display:none">
-          <div><input type="text" id="name" name="name" placeholder="Your name" required class="w-full p-3 rounded-lg bg-black/60 border border-gray-700 focus:border-blue-500 outline-none text-white"></div>
-          <div><input type="email" id="email" name="email" placeholder="Email address" required class="w-full p-3 rounded-lg bg-black/60 border border-gray-700 focus:border-blue-500 outline-none text-white"></div>
-          <div><textarea id="message" name="message" placeholder="Tell me about your project..." rows="4" required class="w-full p-3 rounded-lg bg-black/60 border border-gray-700 focus:border-blue-500 outline-none text-white"></textarea></div>
-          <button type="submit" class="w-full py-3 bg-blue-600 hover:bg-blue-700 rounded-lg font-semibold transition shadow-lg shadow-blue-600/20">Send message</button>
-          <p id="formFeedback" class="text-sm text-center h-4 text-green-400"></p>
-        </form>
-      </div>
-    </div>
-  </section>
-
-  <footer class="py-8 border-t border-gray-800 text-center text-gray-500 text-sm">
-    <p>© 2026 Luke Bianchi</p>
-  </footer>
-
-  <script>
-    (function() {
-      const canvas = document.getElementById('starfield');
-      const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-      renderer.setSize(window.innerWidth, window.innerHeight);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-      camera.position.z = 60;
-
-      function createStarTexture() {
-        const c = document.createElement('canvas'); c.width = 64; c.height = 64;
-        const ctx = c.getContext('2d'); ctx.clearRect(0,0,64,64);
-        const g = ctx.createRadialGradient(32,32,0,32,32,32);
-        g.addColorStop(0,'rgba(255,255,255,1)'); g.addColorStop(0.3,'rgba(255,255,255,0.9)');
-        g.addColorStop(0.5,'rgba(255,255,255,0.5)'); g.addColorStop(0.7,'rgba(255,255,255,0.2)');
-        g.addColorStop(0.9,'rgba(255,255,255,0.05)'); g.addColorStop(1,'rgba(255,255,255,0)');
-        ctx.fillStyle=g; ctx.fillRect(0,0,64,64);
-        ctx.beginPath(); ctx.arc(32,32,2,0,Math.PI*2); ctx.fillStyle='white'; ctx.fill();
-        return new THREE.CanvasTexture(c);
-      }
-      const starTexture = createStarTexture();
-
-      const layer1Geo = new THREE.BufferGeometry(); const pos1 = [];
-      for(let i=0;i<2000;i++){const r=100+Math.random()*100,t=Math.random()*Math.PI*2,p=Math.acos(Math.random()*2-1);pos1.push(r*Math.sin(p)*Math.cos(t),r*Math.sin(p)*Math.sin(t),r*Math.cos(p));}
-      layer1Geo.setAttribute('position',new THREE.Float32BufferAttribute(pos1,3));
-      const layer1=new THREE.Points(layer1Geo,new THREE.PointsMaterial({size:0.2,map:starTexture,color:0xffffff,transparent:true,blending:THREE.AdditiveBlending}));
-      scene.add(layer1);
-
-      const layer2Geo = new THREE.BufferGeometry(); const pos2 = [];
-      for(let i=0;i<1000;i++){const r=40+Math.random()*60,t=Math.random()*Math.PI*2,p=Math.acos(Math.random()*2-1);pos2.push(r*Math.sin(p)*Math.cos(t),r*Math.sin(p)*Math.sin(t),r*Math.cos(p));}
-      layer2Geo.setAttribute('position',new THREE.Float32BufferAttribute(pos2,3));
-      const layer2=new THREE.Points(layer2Geo,new THREE.PointsMaterial({size:0.3,map:starTexture,color:0xaaccff,transparent:true,blending:THREE.AdditiveBlending}));
-      scene.add(layer2);
-
-      function animate(){requestAnimationFrame(animate);layer1.rotation.y+=0.0001;layer2.rotation.y+=0.00005;renderer.render(scene,camera);}
-      animate();
-      window.addEventListener('resize',()=>{camera.aspect=window.innerWidth/window.innerHeight;camera.updateProjectionMatrix();renderer.setSize(window.innerWidth,window.innerHeight);});
-
-      document.querySelectorAll('.reveal').forEach(r=>new IntersectionObserver((e)=>{e.forEach(en=>{if(en.isIntersecting)en.target.classList.add('active');});},{threshold:0.1}).observe(r));
-
-      const form=document.getElementById('contactForm'),feedback=document.getElementById('formFeedback');
-      form.addEventListener('submit',async(e)=>{
-        e.preventDefault();
-        const name=document.getElementById('name').value.trim(),email=document.getElementById('email').value.trim(),message=document.getElementById('message').value.trim();
-        if(!name||!email||!message){feedback.textContent='⚠️ Please fill in all fields.';feedback.style.color='#fbbf24';return;}
-        if(!email.includes('@')||!email.includes('.')){feedback.textContent='📧 Please enter a valid email.';feedback.style.color='#f87171';return;}
-        feedback.textContent='⏱️ Sending...';feedback.style.color='#9ca3af';
-        try{
-          const res=await fetch('https://formspree.io/f/mbdavgjb',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,email,message,_subject:'New Portfolio Contact from LukeBianchi.design'})});
-          if(res.ok){feedback.textContent="✨ Thanks! I'll reply within 24h.";feedback.style.color='#4ade80';form.reset();}
-          else{feedback.textContent='❌ Something went wrong.';feedback.style.color='#f87171';}
-        }catch{feedback.textContent='❌ Network error.';feedback.style.color='#f87171';}
-      });
-
-      const nav=document.getElementById('navbar');
-      window.addEventListener('scroll',()=>{if(window.scrollY>50){nav.classList.add('bg-black/60','backdrop-blur-md','py-3');nav.classList.remove('py-5');}else{nav.classList.remove('bg-black/60','backdrop-blur-md','py-3');nav.classList.add('py-5');}});
-    })();
-
-    const images = [
-      { src: '/images/Burst%201.JPG',              title: 'Burst',          category: 'Urban · Documentary' },
-      { src: '/images/Shallow-space.JPG',           title: 'Shallow Space',  category: 'Urban · Architecture' },
-      { src: '/images/IMG-1426.jpg',                title: 'IMG 1426',       category: 'Portrait · Documentary' },
-      { src: '/images/IMG_1358%20copy.jpg',         title: 'IMG 1358',       category: 'Portrait · Documentary' },
-      { src: '/images/IMG_1398.jpg',                title: 'IMG 1398',       category: 'Portrait · Documentary' },
-      { src: '/images/photography/Angle.png',                    title: 'Angle',          category: 'Urban · Architecture' },
-      { src: '/images/photography/Barg.png',                     title: 'Barg',           category: 'Documentary' },
-      { src: '/images/photography/Beach (1).png',                title: 'Beach I',        category: 'Landscape · Coastal' },
-      { src: '/images/photography/Beach (2).png',                title: 'Beach II',       category: 'Landscape · Coastal' },
-      { src: '/images/photography/Boat (1).png',                 title: 'Boat I',         category: 'Documentary · Coastal' },
-      { src: '/images/photography/Boat (2).png',                 title: 'Boat II',        category: 'Documentary · Coastal' },
-      { src: '/images/photography/Boat.png',                     title: 'Boat',           category: 'Documentary · Coastal' },
-      { src: '/images/photography/Bulb.png',                     title: 'Bulb',           category: 'Abstract · Still Life' },
-      { src: '/images/photography/Cloud (1).png',                title: 'Cloud I',        category: 'Landscape · Sky' },
-      { src: '/images/photography/Cloud (2).png',                title: 'Cloud II',       category: 'Landscape · Sky' },
-      { src: '/images/photography/Concrete.png',                 title: 'Concrete',       category: 'Urban · Industrial' },
-      { src: '/images/photography/Fish.png',                     title: 'Fish',           category: 'Nature · Wildlife' },
-      { src: '/images/photography/Gap.png',                      title: 'Gap',            category: 'Urban · Abstract' },
-      { src: '/images/photography/Mountain.png',                 title: 'Mountain',       category: 'Landscape · Nature' },
-      { src: '/images/photography/NYC Skyline (1).png',          title: 'NYC Skyline I',  category: 'Urban · Cityscape' },
-      { src: '/images/photography/NYC Skyline (2).png',          title: 'NYC Skyline II', category: 'Urban · Cityscape' },
-      { src: '/images/photography/NYC Skyline (3).png',          title: 'NYC Skyline III',category: 'Urban · Cityscape' },
-      { src: '/images/photography/NYC Skyline (4).png',          title: 'NYC Skyline IV', category: 'Urban · Cityscape' },
-      { src: '/images/photography/Paper Lantern.png',            title: 'Paper Lantern',  category: 'Documentary · Culture' },
-      { src: '/images/photography/Rock.png',                     title: 'Rock',           category: 'Nature · Landscape' },
-      { src: '/images/photography/Salmon.png',                   title: 'Salmon',         category: 'Nature · Wildlife' },
-      { src: '/images/photography/Sea.png',                      title: 'Sea',            category: 'Landscape · Coastal' },
-      { src: '/images/photography/Shore.png',                    title: 'Shore',          category: 'Landscape · Coastal' },
-      { src: '/images/photography/Sunrise (1).png',              title: 'Sunrise I',      category: 'Landscape · Golden Hour' },
-      { src: '/images/photography/Sunrise (2).png',              title: 'Sunrise II',     category: 'Landscape · Golden Hour' },
-      { src: '/images/photography/Sunset.png',                   title: 'Sunset',         category: 'Landscape · Golden Hour' },
-      { src: '/images/photography/sunset (1).png',               title: 'Sunset I',       category: 'Landscape · Golden Hour' },
-      { src: '/images/photography/sunset (2).png',               title: 'Sunset II',      category: 'Landscape · Golden Hour' }
-    ];
-
-    let currentIndex = 0;
-
-    function openLightbox(index) { currentIndex=index; updateLightbox(); document.getElementById('lightbox').classList.add('active'); document.body.style.overflow='hidden'; }
-    function closeLightbox() { document.getElementById('lightbox').classList.remove('active'); document.body.style.overflow=''; }
-    function updateLightbox() {
-      document.getElementById('lightbox-img').src = images[currentIndex].src;
-      document.getElementById('lightbox-title').textContent = images[currentIndex].title;
-      document.getElementById('lightbox-category').textContent = images[currentIndex].category;
-      document.getElementById('lightbox-counter').textContent = `📸 ${currentIndex + 1} of ${images.length}`;
-    }
-    function changeImage(d) { currentIndex+=d; if(currentIndex<0)currentIndex=images.length-1; if(currentIndex>=images.length)currentIndex=0; updateLightbox(); }
-
-    document.getElementById('lightbox').addEventListener('click',function(e){if(e.target===this)closeLightbox();});
-    document.addEventListener('keydown',function(e){if(!document.getElementById('lightbox').classList.contains('active'))return;if(e.key==='Escape')closeLightbox();if(e.key==='ArrowLeft')changeImage(-1);if(e.key==='ArrowRight')changeImage(1);});
-  </script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+var hd=document.getElementById('hd');
+addEventListener('scroll',function(){hd.classList.toggle('s',scrollY>20)},{passive:true});hd.classList.toggle('s',scrollY>20);
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.08});
+[].forEach.call(document.querySelectorAll('.rv'),function(e,i){e.style.transitionDelay=(i%3)*.08+'s';io.observe(e)});
+})();
+</script>
 </body>
 </html>
