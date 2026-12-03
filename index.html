@@ -110,7 +110,7 @@ footer .wrap{display:flex;justify-content:center;text-align:center;flex-wrap:wra
 .soc a:hover{background:var(--g);color:#fff;transform:translateY(-3px)}
 .soc svg{width:21px;height:21px}
 footer a:hover{color:var(--deep)}
-@media(max-width:900px){.cover .wrap,.feat .wrap,.ct .wrap{grid-template-columns:1fr}.cols{grid-template-columns:1fr}nav a:not(.bk){display:none}.col{min-height:340px}.ring{display:none}}
+@media(max-width:900px){.cover .wrap,.feat .wrap,.ct .wrap{grid-template-columns:1fr}.cols{grid-template-columns:1fr}.col{min-height:340px}.ring{display:none}}
 @media(max-width:560px){form{grid-template-columns:1fr}.logo small{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
 
@@ -162,13 +162,31 @@ h1 em{font-style:normal;font-weight:inherit}
 .ring2{position:absolute;z-index:0;width:600px;height:600px;right:-190px;top:-130px;border:1px solid rgba(45,122,90,.4);border-radius:50%;pointer-events:none}
 .feat::before{content:"";position:absolute;z-index:0;width:340px;height:340px;left:-110px;bottom:-90px;border-radius:50%;background:radial-gradient(circle,var(--leaf-l),transparent 70%);pointer-events:none}
 @media(max-width:900px){.ring2{width:380px;height:380px;right:-170px;top:-90px}.feat::before{width:220px;height:220px}}
+/* mobile menu */
+.mb{display:none;flex:none;width:46px;height:46px;border:1px solid var(--line);border-radius:50%;background:#fff;cursor:pointer;position:relative;padding:0}
+.mb::before,.mb::after,.mb i{content:"";position:absolute;left:14px;right:14px;height:2px;background:var(--deep);border-radius:2px;transition:transform .3s,opacity .3s}
+.mb::before{top:16px}.mb i{top:22px}.mb::after{top:28px}
+header.open .mb::before{transform:translateY(6px) rotate(45deg)}
+header.open .mb i{opacity:0}
+header.open .mb::after{transform:translateY(-6px) rotate(-45deg)}
+@media(max-width:900px){
+.mb{display:block}
+header.open{background:var(--bg);box-shadow:0 1px 0 var(--line)}
+nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;padding:8px clamp(20px,4vw,48px) 22px;background:var(--bg);box-shadow:0 22px 40px -24px rgba(23,53,43,.35);font-size:1.05rem}
+header.open nav{display:flex}
+nav a:not(.bk){display:block;padding:14px 2px;border-bottom:1px solid var(--line);color:var(--deep)}
+nav a:not(.bk)::after{display:none}
+nav a.cur{color:var(--g2);font-weight:500}
+nav .bk{margin-top:16px;text-align:center}
+}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Montserrat:ital,wght@0,500;0,600;1,500&family=Lora:wght@500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
 </head>
 <body>
 <header id="hd"><div class="wrap">
 <a class="logo" href="#top">Luke Bianchi LLC<small>Photography</small></a>
-<nav aria-label="Main"><a href="real-estate.html">Real Estate</a><a href="photography.html">Photography</a><a href="graphic-design.html">Graphic Design</a><a class="bk" href="#contact">Book a shoot</a></nav>
+<nav id="nav" aria-label="Main"><a href="real-estate.html">Real Estate</a><a href="photography.html">Photography</a><a href="graphic-design.html">Graphic Design</a><a class="bk" href="#contact">Book a shoot</a></nav>
+<button class="mb" id="mb" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><i></i></button>
 </div></header>
 
 <main id="top">
@@ -227,6 +245,15 @@ function sc(){hd.classList.toggle('s',scrollY>20);if(rm)return;figs.forEach(func
 addEventListener('scroll',function(){requestAnimationFrame(sc)},{passive:true});sc();
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
 [].forEach.call(document.querySelectorAll('.rv'),function(e,i){e.style.transitionDelay=(i%3)*.12+'s';io.observe(e)});
+})();
+</script>
+<script>
+(function(){var h=document.getElementById('hd'),b=document.getElementById('mb');if(!h||!b)return;
+function set(o){h.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu')}
+b.addEventListener('click',function(){set(!h.classList.contains('open'))});
+[].forEach.call(document.querySelectorAll('#nav a'),function(a){a.addEventListener('click',function(){set(false)})});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
+addEventListener('resize',function(){if(innerWidth>900)set(false)});
 })();
 </script>
 </body>
