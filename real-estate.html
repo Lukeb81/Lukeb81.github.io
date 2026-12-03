@@ -105,15 +105,33 @@ textarea{min-height:130px;resize:vertical}
 button.send{font:500 .95rem var(--sans);border:0;cursor:pointer;justify-self:start}
 footer{padding:26px 0;border-top:1px solid var(--line);font-size:.85rem;color:var(--mute)}
 footer .wrap{display:flex;justify-content:center;text-align:center}
-@media(max-width:900px){.ct .wrap{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}nav a:not(.bk){display:none}}
+@media(max-width:900px){.ct .wrap{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.grid{grid-template-columns:1fr}form{grid-template-columns:1fr}.logo small{display:none}.lb .pv{left:8px}.lb .nx{right:8px}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+/* mobile menu */
+.mb{display:none;flex:none;width:46px;height:46px;border:1px solid var(--line);border-radius:50%;background:#fff;cursor:pointer;position:relative;padding:0}
+.mb::before,.mb::after,.mb i{content:"";position:absolute;left:14px;right:14px;height:2px;background:var(--deep);border-radius:2px;transition:transform .3s,opacity .3s}
+.mb::before{top:16px}.mb i{top:22px}.mb::after{top:28px}
+header.open .mb::before{transform:translateY(6px) rotate(45deg)}
+header.open .mb i{opacity:0}
+header.open .mb::after{transform:translateY(-6px) rotate(-45deg)}
+@media(max-width:900px){
+.mb{display:block}
+header.open{background:var(--bg);box-shadow:0 1px 0 var(--line)}
+nav{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;padding:8px clamp(20px,4vw,48px) 22px;background:var(--bg);box-shadow:0 22px 40px -24px rgba(23,53,43,.35);font-size:1.05rem}
+header.open nav{display:flex}
+nav a:not(.bk){display:block;padding:14px 2px;border-bottom:1px solid var(--line);color:var(--deep)}
+nav a:not(.bk)::after{display:none}
+nav a.cur{color:var(--g2);font-weight:500}
+nav .bk{margin-top:16px;text-align:center}
+}
 </style>
 </head>
 <body>
 <header id="hd"><div class="wrap">
 <a class="logo" href="index.html">Luke Bianchi LLC<small>Photography</small></a>
-<nav aria-label="Main"><a href="index.html">Home</a><a class="cur" href="real-estate.html">Real Estate</a><a href="photography.html">Photography</a><a href="graphic-design.html">Graphic Design</a><a class="bk" href="#contact">Book a shoot</a></nav>
+<nav id="nav" aria-label="Main"><a href="index.html">Home</a><a class="cur" href="real-estate.html">Real Estate</a><a href="photography.html">Photography</a><a href="graphic-design.html">Graphic Design</a><a class="bk" href="#contact">Book a shoot</a></nav>
+<button class="mb" id="mb" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><i></i></button>
 </div></header>
 
 <main>
@@ -199,6 +217,15 @@ function sc(){hd.classList.toggle('s',scrollY>20);if(rm)return;figs.forEach(func
 addEventListener('scroll',function(){requestAnimationFrame(sc)},{passive:true});sc();
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
 [].forEach.call(document.querySelectorAll('.rv'),function(e,i){e.style.transitionDelay=(i%3)*.1+'s';io.observe(e)});
+})();
+</script>
+<script>
+(function(){var h=document.getElementById('hd'),b=document.getElementById('mb');if(!h||!b)return;
+function set(o){h.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu')}
+b.addEventListener('click',function(){set(!h.classList.contains('open'))});
+[].forEach.call(document.querySelectorAll('#nav a'),function(a){a.addEventListener('click',function(){set(false)})});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
+addEventListener('resize',function(){if(innerWidth>900)set(false)});
 })();
 </script>
 </body>
